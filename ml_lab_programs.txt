@@ -1,24 +1,39 @@
 ====================================================================
 PROGRAM 1: DATA LOADING & VISUALIZATION (IRIS)
 ====================================================================
-import csv
-import numpy as np
+import matplotlib.pyplot as plt
 import pandas as pd
 from sklearn.datasets import load_iris
 
+# Load dataset
 iris = load_iris()
+print(iris)
 
-iris_data = pd.read_csv("iris.csv", names=[
-    'sepal_length', 'sepal_width', 'petal_length',
-    'petal_width', 'class'])
+# Create dataframe
+df = pd.DataFrame(iris.data, columns=iris.feature_names)
+df["class"] = iris.target_names[iris.target]
 
-iris_data
+# Display dataset & summary info
+print(df)
+print(df.isnull().sum())
+print(df.dtypes)
+print(df.describe())
 
-import matplotlib.pyplot as plt
-
-plt.plot(iris_data['sepal_length'])
+# Line plot
+plt.plot(df["sepal length (cm)"])
 plt.show()
 
+# Histogram
+plt.hist(df["sepal length (cm)"])
+plt.show()
+
+# Scatter plot
+plt.scatter(df["sepal length (cm)"], df["petal length (cm)"])
+plt.show()
+
+# Box plot
+plt.boxplot(df.iloc[:, :4])
+plt.show()
 
 ====================================================================
 PROGRAM 2: LINEAR REGRESSION (DIABETES)
